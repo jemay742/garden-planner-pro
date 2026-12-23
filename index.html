@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ef">
+<title>Daily Pour — Coffee Studio</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#573b2c">
+<meta name="description" content="Discover and make your favorite coffee recipes with Daily Pour Coffee Studio.">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<style>
+:root{
+ --bg:#f7f4ef;--surface:#fff;--surface2:#f0ebe4;--ink:#211d19;--muted:#81776d;
+ --line:#e9e2d9;--coffee:#573b2c;--coffee2:#795640;--accent:#d8a477;--accent-soft:#f4e6d8;
+ --green:#647b64;--shadow:0 12px 35px rgba(49,35,24,.07);--radius:22px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1240px;margin:auto;padding:0 28px 42px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.5px;font-size:19px}
+.brandmark{width:38px;height:38px;border-radius:13px;background:var(--coffee);color:#fff;display:grid;place-items:center;font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:700;margin-top:2px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{border:1px solid var(--line);background:var(--surface);width:42px;height:42px;border-radius:14px;color:var(--coffee);font-size:18px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#33251e,#674633);border-radius:30px;color:#fff;padding:35px 42px;min-height:230px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:9%;top:-125px;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 65px rgba(255,255,255,.025)}
+.hero-copy{position:relative;z-index:1;max-width:560px}
+.eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:800;color:#e3bd9b}
+.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-1.8px;margin:12px 0}
+.hero p{color:#e6d8cc;line-height:1.55;margin:0;max-width:470px}
+.hero-visual{font-size:100px;filter:drop-shadow(0 18px 20px #1d120d88);position:relative;z-index:1;margin-right:7%}
+.search-row{display:flex;align-items:center;gap:12px;margin:26px 0 22px}
+.searchbox{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 16px;height:54px;box-shadow:0 3px 12px rgba(49,35,24,.025)}
+.searchbox span{font-size:18px;color:var(--muted)}
+.searchbox input{border:0;outline:0;background:transparent;width:100%;color:var(--ink);font-size:15px}
+.filter-btn{height:54px;padding:0 18px;border:1px solid var(--line);background:var(--surface);border-radius:16px;color:var(--coffee);font-weight:700}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:26px 0 13px}
+.section-head h2{font-size:21px;letter-spacing:-.6px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.category-strip{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none}
+.category-strip::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:10px 15px;color:#65594e;font-size:13px;font-weight:650}
+.chip.active{background:var(--coffee);border-color:var(--coffee);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:12px 0 14px}
+.result-count{font-size:12px;color:var(--muted)}
+.sort-select{border:0;background:transparent;color:var(--coffee);font-weight:700;font-size:12px;outline:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(49,35,24,.035);transition:transform .18s,box-shadow .18s;cursor:pointer;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-art{height:142px;background:linear-gradient(145deg,#f3e9dd,#e6d4c1);display:grid;place-items:center;position:relative;overflow:hidden}
+.card-art:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.34);right:-32px;top:-70px}
+.drink-emoji{font-size:65px;position:relative;filter:drop-shadow(0 8px 7px #60452b22)}
+.heart{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffffaa;background:#ffffffd9;color:#77513c;font-size:17px;display:grid;place-items:center;z-index:2}
+.heart.saved{color:#b54e45}
+.card-body{padding:14px 15px 16px}
+.card-tag{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--coffee2);font-weight:800}
+.card h3{font-size:16px;letter-spacing:-.3px;margin:6px 0 5px;line-height:1.2}
+.card-desc{font-size:12px;line-height:1.45;color:var(--muted);min-height:35px}
+.card-meta{display:flex;align-items:center;gap:8px;margin-top:12px;color:#887d72;font-size:11px}
+.dot{width:3px;height:3px;border-radius:50%;background:#c7b8a8}
+.empty{grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:38px;text-align:center;color:var(--muted)}
+.footer{text-align:center;color:#9a8e82;font-size:11px;padding:35px 0 10px}
+.detail-view{display:none;position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto}
+.detail-view.open{display:block}
+.detail-wrap{max-width:850px;margin:auto;padding:22px 28px 50px}
+.back{border:0;background:transparent;color:var(--coffee);font-weight:750;padding:10px 0;font-size:14px}
+.detail-hero{border-radius:26px;background:linear-gradient(145deg,#f0e2d3,#e4cdb7);min-height:220px;display:grid;place-items:center;position:relative;margin:12px 0 24px}
+.detail-hero .drink-emoji{font-size:104px}
+.detail-title{font-size:34px;letter-spacing:-1px;margin:0 0 8px}
+.detail-description{color:var(--muted);line-height:1.6;max-width:680px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 24px}
+.pill{background:var(--accent-soft);color:var(--coffee);padding:7px 11px;border-radius:100px;font-size:11px;font-weight:750}
+.detail-columns{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}
+.detail-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:21px}
+.detail-panel h3{font-size:15px;margin:0 0 14px}
+.ingredient-list{padding-left:19px;line-height:1.9;color:#5d5249;font-size:14px}
+.step-list{list-style:none;padding:0;margin:0}
+.step-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:#5d5249}
+.step-list li:last-child{border:0}
+.step-list input{accent-color:var(--coffee);margin-top:4px;width:16px;height:16px;flex:none}
+.step-list input:checked+label{text-decoration:line-through;color:#a69b90}
+.serving-row{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;font-weight:700}
+.serving-row button{width:32px;height:32px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;color:var(--coffee);font-size:18px}
+.detail-actions{display:flex;gap:10px;align-items:center;margin-top:20px}
+.action-btn{border:0;background:var(--coffee);color:#fff;padding:12px 17px;border-radius:13px;font-weight:750}
+.action-btn.secondary{background:var(--surface2);color:var(--coffee)}
+.mobile-nav{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding-left:20px;padding-right:20px}.hero-visual{margin-right:2%}}
+@media(max-width:600px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .app{padding:0 15px 24px}
+ .topbar{height:62px}
+ .brand{font-size:17px}.brandmark{width:34px;height:34px;border-radius:11px}
+ .top-actions .icon-btn{width:38px;height:38px}
+ .hero{border-radius:23px;padding:24px 22px;min-height:180px}
+ .hero h1{font-size:32px;letter-spacing:-1.2px;margin:9px 0}
+ .hero p{font-size:13px;max-width:260px}
+ .eyebrow{font-size:9px;letter-spacing:2px}
+ .hero-visual{font-size:65px;margin:0 0 0 -5px}
+ .search-row{margin:18px 0 18px;gap:8px}
+ .searchbox{height:49px;padding:0 13px;border-radius:14px}
+ .searchbox input{font-size:14px}
+ .filter-btn{height:49px;padding:0 13px;border-radius:14px;font-size:12px}
+ .section-head{margin:20px 0 10px}
+ .section-head h2{font-size:19px}
+ .section-head p{font-size:11px}
+ .category-strip{margin-right:-15px;padding-right:15px;gap:7px}
+ .chip{padding:9px 13px;font-size:12px}
+ .toolbar{margin:6px 0 11px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{border-radius:17px}
+ .card-art{height:112px}
+ .drink-emoji{font-size:54px}
+ .heart{width:30px;height:30px;right:8px;top:8px;font-size:15px}
+ .card-body{padding:11px 11px 13px}
+ .card-tag{font-size:9px;letter-spacing:1px}
+ .card h3{font-size:14px;margin:5px 0 4px}
+ .card-desc{font-size:11px;min-height:46px}
+ .card-meta{font-size:10px;gap:6px;margin-top:9px}
+ .footer{padding:25px 0 5px}
+ .mobile-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:10;background:#fffdfaf2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));justify-content:space-around}
+ .nav-item{border:0;background:transparent;color:#8b7e72;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;min-width:64px}
+ .nav-item span:first-child{font-size:19px;line-height:1.1}
+ .nav-item.active{color:var(--coffee)}
+ .detail-wrap{padding:12px 15px 35px}
+ .detail-hero{min-height:185px;border-radius:22px;margin:8px 0 19px}
+ .detail-hero .drink-emoji{font-size:88px}
+ .detail-title{font-size:28px}
+ .detail-description{font-size:13px}
+ .detail-columns{grid-template-columns:1fr;gap:12px}
+ .detail-panel{padding:17px;border-radius:17px}
+ .detail-actions{position:sticky;bottom:8px;background:#ffffffdf;backdrop-filter:blur(12px);padding:9px;border-radius:16px}
+}
+@media(max-width:360px){.hero-visual{font-size:53px}.card-art{height:98px}.card-desc{min-height:58px}}
+</style>
+</head>
+<body>
+<div class="app" id="home">
+ <header class="topbar">
+  <div class="brand"><div class="brandmark">☕</div><div>daily pour<small>COFFEE STUDIO</small></div></div>
+  <div class="top-actions"><button class="icon-btn" title="Favorites" onclick="showFavorites()">♡</button></div>
+ </header>
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">YOUR DAILY COFFEE MOMENT</div><h1>Find your<br>perfect pour.</h1><p>Explore coffee classics, café favourites and recipes from around the world.</p></div>
+  <div class="hero-visual">☕</div>
+ </section>
+ <div class="search-row">
+  <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search drinks, flavours..." oninput="render()"></label>
+  <button class="filter-btn" onclick="cycleSort()">↕ <span id="sortLabel">A–Z</span></button>
+ </div>
+ <div class="section-head"><div><h2>Explore categories</h2><p>Pick a style to discover your next cup</p></div></div>
+ <nav class="category-strip" id="categories"></nav>
+ <div class="section-head"><div><h2 id="listHeading">Popular recipes</h2><p id="listSub">A little inspiration for your next coffee</p></div></div>
+ <div class="toolbar"><div class="result-count" id="count"></div><select class="sort-select" id="temperature" onchange="render()"><option value="All">All temperatures</option><option value="Hot">Hot drinks</option><option value="Iced">Cold drinks</option></select></div>
+ <section class="grid" id="grid"></section>
+ <div class="footer">Made for coffee people · 26 recipes · Works offline in your browser</div>
+</div>
+<div class="detail-view" id="detailView">
+ <div class="detail-wrap">
+  <button class="back" onclick="closeDetail()">← Back to recipes</button>
+  <div id="detailContent"></div>
+ </div>
+</div>
+<nav class="mobile-nav">
+ <button class="nav-item active" id="navDiscover" onclick="showAll()"><span>⌂</span><span>Discover</span></button>
+ <button class="nav-item" id="navSaved" onclick="showFavorites()"><span>♡</span><span>Saved</span></button>
+ <button class="nav-item" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>↑</span><span>Top</span></button>
+</nav>
+<script>
+const recipes=[{"name": "Single Espresso", "category": "Espresso", "type": "Hot", "emoji": "☕", "time": "2 min", "level": "Medium", "desc": "A small, concentrated shot with rich crema.", "ingredients": ["9 g finely ground coffee", "18–22 ml espresso yield"], "steps": ["Dose and tamp coffee evenly.", "Lock the portafilter into the machine.", "Extract a short shot into a warm cup."]}, {"name": "Double Espresso (Doppio)", "category": "Espresso", "type": "Hot", "emoji": "☕", "time": "2 min", "level": "Medium", "desc": "A double shot used on its own or as the base for milk drinks.", "ingredients": ["18 g finely ground coffee", "36–40 ml espresso yield"], "steps": ["Dose and tamp evenly.", "Extract about 36–40 ml in roughly 25–30 seconds.", "Adjust grind and timing to taste."]}, {"name": "Ristretto", "category": "Espresso", "type": "Hot", "emoji": "☕", "time": "2 min", "level": "Medium", "desc": "A shorter espresso extraction with an intense flavour.", "ingredients": ["18 g finely ground coffee", "18–25 ml yield"], "steps": ["Prepare and tamp a double espresso dose.", "Start extraction and stop earlier than a regular espresso.", "Serve immediately."]}, {"name": "Americano", "category": "Espresso & Coffee", "type": "Hot", "emoji": "☕", "time": "3 min", "level": "Easy", "desc": "Espresso lengthened with hot water for a smoother black coffee.", "ingredients": ["1 double espresso", "120–180 ml hot water"], "steps": ["Heat water until hot.", "Prepare a double espresso.", "Add espresso to the hot water and adjust the ratio to taste."]}, {"name": "Long Black", "category": "Espresso & Coffee", "type": "Hot", "emoji": "☕", "time": "3 min", "level": "Easy", "desc": "Hot water topped with espresso, traditionally preserving crema.", "ingredients": ["120 ml hot water", "1 double espresso"], "steps": ["Pour hot water into a warmed cup.", "Prepare a double espresso.", "Pour espresso gently over the water."]}, {"name": "Drip Coffee", "category": "Espresso & Coffee", "type": "Hot", "emoji": "🫖", "time": "5 min", "level": "Easy", "desc": "A clean everyday brewed coffee made with a drip machine or pour-over.", "ingredients": ["20 g medium-ground coffee", "320 ml filtered water"], "steps": ["Rinse the paper filter with hot water.", "Add coffee grounds.", "Pour water evenly over the grounds and let it drain."]}, {"name": "Classic Cold Brew", "category": "Cold Brew", "type": "Iced", "emoji": "🧊", "time": "12–18 hr", "level": "Easy", "desc": "Coffee steeped slowly in cold water for a smooth, mellow drink.", "ingredients": ["80 g coarsely ground coffee", "1 litre cold filtered water"], "steps": ["Combine coffee and water in a covered jar.", "Steep for 12–18 hours in the refrigerator.", "Strain through a fine filter and serve over ice."]}, {"name": "Cold Brew Concentrate", "category": "Cold Brew", "type": "Iced", "emoji": "🧊", "time": "12–18 hr", "level": "Easy", "desc": "A stronger cold brew concentrate to dilute with water or milk.", "ingredients": ["100 g coarsely ground coffee", "500 ml cold water"], "steps": ["Combine coffee and water.", "Steep for 12–18 hours.", "Strain thoroughly.", "Dilute to taste, starting with equal parts concentrate and water or milk."]}, {"name": "Cappuccino", "category": "Cappuccino", "type": "Hot", "emoji": "🥛", "time": "5 min", "level": "Medium", "desc": "Espresso balanced with steamed milk and a generous cap of foam.", "ingredients": ["1 double espresso", "120–150 ml cold milk"], "steps": ["Prepare espresso in a warm cup.", "Steam milk, adding air to create foam.", "Swirl until glossy and pour over espresso."]}, {"name": "Chocolate Mocha", "category": "Mocha", "type": "Hot", "emoji": "🍫", "time": "5 min", "level": "Easy", "desc": "Espresso mixed with chocolate and finished with steamed milk.", "ingredients": ["1 double espresso", "1–2 tbsp chocolate sauce", "180 ml milk"], "steps": ["Add chocolate sauce to a mug.", "Add espresso and stir.", "Steam milk and pour into the chocolate espresso."]}, {"name": "Iced Mocha", "category": "Mocha", "type": "Iced", "emoji": "🍫", "time": "4 min", "level": "Easy", "desc": "A chilled chocolate espresso drink over ice.", "ingredients": ["1 double espresso", "1–2 tbsp chocolate sauce", "150 ml cold milk", "1 cup ice"], "steps": ["Stir chocolate sauce into espresso.", "Fill a glass with ice and cold milk.", "Pour chocolate espresso over the milk and stir."]}, {"name": "Iced Americano", "category": "Iced Coffees", "type": "Iced", "emoji": "🧊", "time": "3 min", "level": "Easy", "desc": "Espresso, cold water and ice for a crisp, refreshing drink.", "ingredients": ["1 double espresso", "120–150 ml cold water", "1 cup ice"], "steps": ["Fill a glass with ice.", "Add cold water.", "Pour freshly prepared espresso over the ice and water."]}, {"name": "Iced Latte", "category": "Iced Coffees", "type": "Iced", "emoji": "🧋", "time": "4 min", "level": "Easy", "desc": "Espresso and chilled milk poured over ice.", "ingredients": ["1 double espresso", "180 ml cold milk", "1 cup ice", "Syrup optional"], "steps": ["Fill a glass with ice.", "Add cold milk and optional syrup.", "Pour espresso over the milk and ice, then stir."]}, {"name": "Caffè Latte", "category": "Lattes", "type": "Hot", "emoji": "🥛", "time": "5 min", "level": "Easy", "desc": "Espresso with plenty of steamed milk and a thin layer of microfoam.", "ingredients": ["1 double espresso", "180–220 ml cold milk"], "steps": ["Prepare espresso in a cup.", "Steam milk until silky with fine microfoam.", "Pour steadily into the espresso."]}, {"name": "Vanilla Latte", "category": "Lattes", "type": "Hot", "emoji": "🌼", "time": "5 min", "level": "Easy", "desc": "A classic latte gently sweetened with vanilla.", "ingredients": ["1 double espresso", "180 ml milk", "1–2 tsp vanilla syrup"], "steps": ["Add vanilla syrup to a cup.", "Pour espresso over the syrup.", "Steam milk and pour into the cup."]}, {"name": "Caffè Breve", "category": "Breve", "type": "Hot", "emoji": "🥛", "time": "5 min", "level": "Medium", "desc": "An espresso drink made with steamed half-and-half instead of regular milk.", "ingredients": ["1 double espresso", "120–150 ml half-and-half"], "steps": ["Prepare espresso.", "Steam half-and-half gently without overheating.", "Swirl until smooth and pour over espresso."]}, {"name": "Espresso Macchiato", "category": "Macchiatos", "type": "Hot", "emoji": "☕", "time": "3 min", "level": "Easy", "desc": "Espresso marked with a small spoonful of foamed milk.", "ingredients": ["1 double espresso", "1–2 tbsp steamed milk foam"], "steps": ["Prepare espresso in a small cup.", "Steam a little milk to create foam.", "Spoon a small dollop of foam onto the espresso."]}, {"name": "Caramel Macchiato", "category": "Macchiatos", "type": "Hot", "emoji": "🍮", "time": "5 min", "level": "Easy", "desc": "A layered milk-and-espresso drink finished with caramel.", "ingredients": ["180 ml milk", "1–2 tsp vanilla syrup", "1 espresso shot", "1 tbsp caramel sauce"], "steps": ["Add vanilla syrup to a glass.", "Steam milk and pour it over the syrup.", "Add espresso slowly and drizzle caramel on top."]}, {"name": "Cortado", "category": "Cortado", "type": "Hot", "emoji": "☕", "time": "4 min", "level": "Medium", "desc": "Espresso softened with a similar amount of warm milk and very little foam.", "ingredients": ["1 double espresso", "36–45 ml steamed milk"], "steps": ["Prepare espresso in a small glass.", "Steam a small amount of milk with minimal foam.", "Pour roughly an equal amount of milk into the espresso."]}, {"name": "Dirty Chai Latte", "category": "Dirty Chai", "type": "Hot", "emoji": "🍂", "time": "5 min", "level": "Easy", "desc": "Spiced chai tea combined with a shot of espresso.", "ingredients": ["120 ml prepared chai tea", "60–100 ml steamed milk", "1 espresso shot"], "steps": ["Prepare strong chai tea.", "Add espresso to the chai.", "Top with steamed milk and sweeten to taste."]}, {"name": "Dalgona Coffee", "category": "Dalgona", "type": "Iced", "emoji": "☁️", "time": "8 min", "level": "Easy", "desc": "Whipped instant coffee foam served over milk, hot or cold.", "ingredients": ["2 tbsp instant coffee", "2 tbsp sugar", "2 tbsp hot water", "180 ml milk", "Ice optional"], "steps": ["Whisk instant coffee, sugar and hot water until thick and fluffy.", "Pour milk into a glass; add ice for a cold version.", "Spoon whipped coffee on top."]}, {"name": "Affogato", "category": "Dessert Coffees", "type": "Hot", "emoji": "🍨", "time": "3 min", "level": "Easy", "desc": "A scoop of vanilla ice cream or gelato drowned in hot espresso.", "ingredients": ["1 scoop vanilla ice cream or gelato", "1 shot hot espresso"], "steps": ["Place ice cream in a small serving glass.", "Prepare a fresh espresso.", "Pour espresso over the ice cream just before serving."]}, {"name": "Turkish Coffee", "category": "Turkish Coffee", "type": "Hot", "emoji": "🫖", "time": "7 min", "level": "Medium", "desc": "Very finely ground coffee gently simmered in a small pot and served unfiltered.", "ingredients": ["70 ml cold water", "1 heaped tsp extra-fine Turkish coffee", "Sugar optional"], "steps": ["Add water, coffee and optional sugar to a small cezve.", "Stir while cold.", "Heat gently until foam rises; remove before boiling over.", "Pour and let grounds settle."]}, {"name": "Cuban Coffee (Cafecito)", "category": "Cuban Coffee", "type": "Hot", "emoji": "🇨🇺", "time": "4 min", "level": "Medium", "desc": "Strong coffee sweetened with a whipped layer of sugar known as espumita.", "ingredients": ["1 double espresso or strong moka-pot coffee", "1–2 tbsp sugar"], "steps": ["Place sugar in a small cup.", "Add a few drops of brewed coffee.", "Whisk until pale and foamy.", "Slowly add remaining coffee and stir."]}, {"name": "Galão", "category": "Galão Coffee", "type": "Hot", "emoji": "🥛", "time": "5 min", "level": "Easy", "desc": "A Portuguese milky coffee served in a tall glass, with espresso and lots of foamed milk.", "ingredients": ["1 espresso shot", "150–180 ml steamed milk"], "steps": ["Prepare an espresso shot.", "Steam milk with a soft layer of foam.", "Pour espresso into a tall glass and top with milk."]}, {"name": "Antoccino", "category": "Antoccino Coffee", "type": "Hot", "emoji": "☕", "time": "4 min", "level": "Medium", "desc": "A small espresso-and-steamed-milk drink, often made with equal parts espresso and milk.", "ingredients": ["1 double espresso", "60–75 ml steamed milk"], "steps": ["Prepare espresso in a small cup.", "Steam milk until smooth with light microfoam.", "Pour approximately equal parts espresso and milk."]}];
+const categories=["Espresso", "Espresso & Coffee", "Cold Brew", "Cappuccino", "Mocha", "Iced Coffees", "Lattes", "Breve", "Macchiatos", "Cortado", "Dirty Chai", "Dalgona", "Dessert Coffees", "Turkish Coffee", "Cuban Coffee", "Galão Coffee", "Antoccino Coffee"];
+let activeCategory="All",favorites=new Set(),favoritesOnly=false,sortMode="A–Z",selected=0,servings=1;
+try{favorites=new Set(JSON.parse(localStorage.getItem("dailyPourFavorites")||"[]"));}catch(e){}
+function saveFavorites(){try{localStorage.setItem("dailyPourFavorites",JSON.stringify([...favorites]));}catch(e){}}
+function buildCategories(){
+ const el=document.getElementById("categories");
+ el.innerHTML='<button class="chip active" data-cat="All" onclick="selectCategory(\'All\')">For you</button>'+
+ categories.map(c=>'<button class="chip" data-cat="'+escapeHtml(c)+'" onclick="selectCategory(\''+escapeJs(c)+'\')">'+escapeHtml(c)+'</button>').join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeJs(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+function selectCategory(c){activeCategory=c;favoritesOnly=false;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));setNav(false);render();}
+function setNav(saved){document.getElementById('navDiscover').classList.toggle('active',!saved);document.getElementById('navSaved').classList.toggle('active',saved);}
+function showAll(){favoritesOnly=false;activeCategory="All";document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.cat==="All"));setNav(false);render();window.scrollTo({top:0,behavior:'smooth'});}
+function showFavorites(){favoritesOnly=true;activeCategory="All";document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.cat==="All"));setNav(true);render();window.scrollTo({top:0,behavior:'smooth'});}
+function cycleSort(){sortMode=sortMode==="A–Z"?"Quickest":sortMode==="Quickest"?"Category":"A–Z";document.getElementById('sortLabel').textContent=sortMode;render();}
+function toggleFavorite(i,event){if(event)event.stopPropagation();if(favorites.has(i))favorites.delete(i);else favorites.add(i);saveFavorites();render();}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),temp=document.getElementById('temperature').value;
+ let list=recipes.map((r,i)=>({...r,index:i})).filter(r=>{
+  return (!favoritesOnly||favorites.has(r.index))&&(activeCategory==="All"||r.category===activeCategory)&&
+  (temp==="All"||r.type===temp)&&((r.name+" "+r.category+" "+r.desc).toLowerCase().includes(q));
+ });
+ if(sortMode==="A–Z")list.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sortMode==="Quickest")list.sort((a,b)=>parseInt(a.time)-parseInt(b.time));
+ if(sortMode==="Category")list.sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name));
+ document.getElementById('listHeading').textContent=favoritesOnly?"Your saved recipes":activeCategory==="All"?"Popular recipes":activeCategory;
+ document.getElementById('listSub').textContent=favoritesOnly?"Your personal coffee collection":"A little inspiration for your next coffee";
+ document.getElementById('count').textContent=list.length+" "+(list.length===1?"recipe":"recipes");
+ document.getElementById('grid').innerHTML=list.length?list.map(r=>
+  '<article class="card" onclick="openDetail('+r.index+')"><div class="card-art"><button class="heart '+(favorites.has(r.index)?'saved':'')+'" aria-label="Save recipe" onclick="toggleFavorite('+r.index+',event)">'+(favorites.has(r.index)?'♥':'♡')+'</button><span class="drink-emoji">'+r.emoji+'</span></div><div class="card-body"><div class="card-tag">'+escapeHtml(r.category)+'</div><h3>'+escapeHtml(r.name)+'</h3><div class="card-desc">'+escapeHtml(r.desc)+'</div><div class="card-meta"><span>'+escapeHtml(r.type)+'</span><i class="dot"></i><span>◷ '+escapeHtml(r.time)+'</span></div></div></article>'
+ ).join(''):'<div class="empty">☕<br><br>No recipes found here.<br>Try another search or category.</div>';
+}
+function openDetail(i){
+ selected=i;servings=1;renderDetail();
+ document.getElementById('detailView').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeDetail(){document.getElementById('detailView').classList.remove('open');document.body.style.overflow='';}
+function renderDetail(){
+ const r=recipes[selected],ing=r.ingredients.map(x=>'<li>'+scaleText(escapeHtml(x))+'</li>').join('');
+ const steps=r.steps.map((x,i)=>'<li><input type="checkbox" id="step'+i+'"><label for="step'+i+'">'+escapeHtml(x)+'</label></li>').join('');
+ document.getElementById('detailContent').innerHTML=
+ '<div class="detail-hero"><span class="drink-emoji">'+r.emoji+'</span></div>'+
+ '<div class="card-tag">'+escapeHtml(r.category)+'</div><h1 class="detail-title">'+escapeHtml(r.name)+'</h1><div class="detail-description">'+escapeHtml(r.desc)+'</div>'+
+ '<div class="pills"><span class="pill">'+r.type+'</span><span class="pill">'+r.time+'</span><span class="pill">'+r.level+'</span></div>'+
+ '<div class="detail-columns"><section class="detail-panel"><h3>What you’ll need</h3><ul class="ingredient-list">'+ing+'</ul><div class="serving-row">Servings <button onclick="changeServings(-1)">−</button><b>'+servings+'</b><button onclick="changeServings(1)">+</button></div></section>'+
+ '<section class="detail-panel"><h3>Let’s make it</h3><ul class="step-list">'+steps+'</ul></section></div>'+
+ '<div class="detail-actions"><button class="action-btn" onclick="toggleFavorite('+selected+',null);renderDetail()">'+(favorites.has(selected)?'♥ Saved':'♡ Save recipe')+'</button><button class="action-btn secondary" onclick="document.querySelectorAll(\'.step-list input\').forEach(x=>x.checked=false)">Reset steps</button></div>';
+}
+function scaleText(s){return s.replace(/^(\d+(?:\.\d+)?)\s/,(_,n)=>(Number(n)*servings)+' ');}
+function changeServings(n){servings=Math.max(1,Math.min(8,servings+n));renderDetail();}
+buildCategories();render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => {
+      console.warn("Offline support could not be enabled:", err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
